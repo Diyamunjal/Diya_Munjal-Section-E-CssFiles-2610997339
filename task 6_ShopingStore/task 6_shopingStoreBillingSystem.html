@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Store Billing System</title>
+  <link rel="stylesheet" href="DEF.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Shopping Store Billing System</h1>
+    <p>Click the button below to generate a customer bill.</p>
+    <button onclick="generateBill()">Start Billing</button>
+  </div>
+
+  <script>
+    function generateBill() {
+      let storeGreeting; 
+      let couponApplied = null; 
+      const availableCategories = ["Electronics", "Groceries", "Clothing"]; 
+      const storeInfo = { name: "SuperMart", currency: "₹" }; // Object
+
+      let customerName = prompt("Enter the customer's name:") || "Guest"; 
+      let purchaseAmount = parseFloat(prompt("Enter the total purchase amount (in ₹):")) || 0; 
+
+      let isPremiumMember = confirm("Is the customer a premium member? (OK = Yes, Cancel = No)"); 
+
+      let discountRate = 0;
+      let discountAmount = 0;
+      let finalPayableAmount = purchaseAmount;
+
+      let isEligibleForDiscount = purchaseAmount >= 2000;
+      let isPremiumEligible = isPremiumMember && isEligibleForDiscount;
+
+      discountRate = !isEligibleForDiscount 
+        ? 0 
+        : (isPremiumEligible ? 0.20 : 0.10);
+
+      discountAmount = purchaseAmount * discountRate;
+      finalPayableAmount -= discountAmount; 
+
+      let membershipText = isPremiumMember ? "Premium Member" : "Regular Member";
+      
+      alert(
+        "--- " + storeInfo.name + " Billing Summary ---\n\n" +
+        "Customer Name: " + customerName + "\n" +
+        "Membership Status: " + membershipText + "\n" +
+        "Purchase Amount: ₹" + purchaseAmount.toFixed(2) + "\n" +
+        "Discount Received (" + (discountRate * 100) + "%): ₹" + discountAmount.toFixed(2) + "\n" +
+        "Final Payable Amount: ₹" + finalPayableAmount.toFixed(2)
+      );
+    }
+
+    window.onload = generateBill;
+  </script>
+
+</body>
+</html>

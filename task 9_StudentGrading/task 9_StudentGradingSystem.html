@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Grading System</title>
+  <link rel="stylesheet" href="JKL.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Student Grading System</h1>
+
+    <div class="form-group">
+      <label for="studentName">Student Name</label>
+      <input type="text" id="studentName" placeholder="Enter student's name">
+    </div>
+
+
+    <div class="form-group">
+      <label for="studentMarks">Marks Obtained (out of 100)</label>
+      <input type="number" id="studentMarks" placeholder="Enter marks (0 - 100)" min="0" max="100">
+    </div>
+    <button type="button" onclick="calculateGrade()">Calculate Grade</button>
+
+    <div id="resultBox" class="output-box"></div>
+  </div>
+
+  
+  <script>
+    function calculateGrade() {
+      const nameInput = document.getElementById("studentName").value.trim();
+      const marksInput = document.getElementById("studentMarks").value;
+      const resultBox = document.getElementById("resultBox");
+
+      const studentName = nameInput === "" ? "Student" : nameInput;
+      const marks = parseFloat(marksInput);
+
+      resultBox.style.display = "block";
+
+      if (marksInput === "" || isNaN(marks) || marks < 0 || marks > 100) {
+        resultBox.className = "output-box output-error";
+        resultBox.textContent = "Error: Please enter valid marks between 0 and 100.";
+        return;
+      }
+
+      let grade = "";
+
+      if (marks >= 90 && marks <= 100) {
+        grade = "A+";
+      } else if (marks >= 80 && marks <= 89) {
+        grade = "A";
+      } else if (marks >= 70 && marks <= 79) {
+        grade = "B";
+      } else if (marks >= 60 && marks <= 69) {
+        grade = "C";
+      } else if (marks >= 40 && marks <= 59) {
+        grade = "D";
+      } else {
+        grade = "Fail";
+      }
+
+      resultBox.className = "output-box output-success";
+      resultBox.innerHTML =
+        "<strong>Student Name:</strong> " + studentName + "<br>" +
+        "<strong>Marks Entered:</strong> " + marks + " / 100<br>" +
+        "<strong>Calculated Grade:</strong> " + grade;
+    }
+  </script>
+
+</body>
+</html>

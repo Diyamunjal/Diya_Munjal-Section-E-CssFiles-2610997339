@@ -1,0 +1,40 @@
+.profile-section {
+     border: 2px solid black;
+     margin: 20px;
+     padding: 25px;
+ }
+.department {
+    text-align: center;
+    text-transform: capitalize;
+    color: darkgreen;
+    margin-bottom: 20px; 
+ }
+.employee-name {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    color: darkblue;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 5px; /* Requirement 8 */
+ }
+.designation {
+     font-size: 20px;
+     font-style: italic;
+     letter-spacing: 2px;
+     margin-top: 0;
+     margin-bottom: 20px; /* Requirement 8 */
+ }
+.details-section {
+     border: 1px dashed gray;
+     padding: 15px; /* Requirement 8 */
+ }
+.intro {
+     font-family: Georgia, serif;
+     font-size: 16px;
+     line-height: 1.8;
+     text-align: justify;
+     margin-bottom: 15px; /* Requirement 8 */
+ }        
+.email {
+     text-decoration: underline;
+ }
