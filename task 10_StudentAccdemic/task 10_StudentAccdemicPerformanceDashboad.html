@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Academic Performance Dashboard</title>
+  <link rel="stylesheet" href="UVW.css">
+</head>
+<body>
+
+  <div id="dashboard-container">
+    <h1 class="page-title">Student Academic Performance Dashboard</h1>
+
+    <form id="performanceForm" onsubmit="calculatePerformance(event)">
+      <div class="sections-row">
+
+        <!-- Student Details Section -->
+        <div class="form-section">
+          <h2 class="section-heading">Student Details</h2>
+
+          <div class="field-group">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" name="studentName" placeholder="Enter full name" required>
+          </div>
+
+          <div class="field-group">
+            <label for="studentId">Student ID</label>
+            <input type="number" id="studentId" name="studentId" placeholder="e.g., 1024" min="1" required>
+          </div>
+
+          <div class="field-group">
+            <label for="course">Course</label>
+            <select id="course" name="course" required>
+              <option value="">-- Select Course --</option>
+              <option value="B.Sc. Computer Science" selected>B.Sc. Computer Science</option>
+              <option value="B.A. Economics">B.A. Economics</option>
+              <option value="B.Com. Honours">B.Com. Honours</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>Gender</label>
+            <input type="radio" id="male" name="gender" value="Male" checked>
+            <label for="male" class="inline-label">Male</label>
+
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female" class="inline-label">Female</label>
+
+            <input type="radio" id="other" name="gender" value="Other">
+            <label for="other" class="inline-label">Other</label>
+          </div>
+        </div>
+
+        <!-- Subjects & Marks Section -->
+        <div class="form-section">
+          <h2 class="section-heading">Subjects &amp; Marks (Out of 100)</h2>
+
+          <div class="field-group">
+            <label>Select Subjects</label>
+            <input type="checkbox" id="sub1Check" name="subjects" value="Mathematics" checked>
+            <label for="sub1Check" class="inline-label">Mathematics</label>
+
+            <input type="checkbox" id="sub2Check" name="subjects" value="Programming" checked>
+            <label for="sub2Check" class="inline-label">Programming</label>
+
+            <input type="checkbox" id="sub3Check" name="subjects" value="Database Systems" checked>
+            <label for="sub3Check" class="inline-label">Database Systems</label>
+          </div>
+
+          <div class="field-group">
+            <label for="marks1">Subject 1 Marks</label>
+            <input type="number" id="marks1" placeholder="0 - 100" min="0" max="100" required>
+          </div>
+
+          <div class="field-group">
+            <label for="marks2">Subject 2 Marks</label>
+            <input type="number" id="marks2" placeholder="0 - 100" min="0" max="100" required>
+          </div>
+
+          <div class="field-group">
+            <label for="marks3">Subject 3 Marks</label>
+            <input type="number" id="marks3" placeholder="0 - 100" min="0" max="100" required>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" id="calc-btn" class="btn">Calculate Performance</button>
+        <button type="reset" id="reset-btn" class="btn" onclick="resetOutput()">Clear Form</button>
+      </div>
+    </form>
+
+    <div id="output-card">
+      Fill out the form and click <strong>Calculate Performance</strong> to view results.
+    </div>
+  </div>
+
+  <script src="StudentAcademics.js"></script>
+
+</body>
+</html>
